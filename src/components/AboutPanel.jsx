@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Compass,
+  Download,
   ExternalLink,
   Github,
   GraduationCap,
@@ -65,6 +66,16 @@ export default function AboutPanel({ onClose }) {
             </div>
 
             <div className="about-quick-links">
+              <a
+                href={PROFILE.resume}
+                download="Vishal-R-R-Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-link-btn is-resume"
+              >
+                <Download size={15} />
+                <span>Download Resume (PDF)</span>
+              </a>
               <a
                 href={emailHref}
                 target={emailHref.startsWith('http') ? '_blank' : undefined}

@@ -29,6 +29,7 @@ export const PROFILE = {
   email: 'vishalrr1086@gmail.com',
   web3formsKey: '8b8027af-ab73-4ff6-99ef-e28581a95bc9',
   photo: '/profile.png',
+  resume: '/Vishal-R-R-Resume.pdf',
   whatsapp: '916382911459',
   whatsappMessage: 'Hi Vishal, I saw your 3D Portfolio and would like to connect!',
   linkedin: 'https://linkedin.com/in/vishal-r-r-a2533633b',

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Compass, Keyboard, Mail, MessageCircle, MousePointerClick, User } from 'lucide-react';
+import { ArrowRight, Compass, Download, Keyboard, Mail, MessageCircle, MousePointerClick, User } from 'lucide-react';
 import { DISTRICTS, PROFILE } from '../data/portfolio';
 import ProfileAvatar from './ProfileAvatar';
 import { getEmailHref, getWhatsAppHref } from '../utils/contact';
@@ -87,14 +87,27 @@ export default function Hero({ onExploreWork, onOpenAbout, onStartDrive, onSelec
           )}
         </div>
 
-        <button
-          type="button"
-          className="hero-drive-trigger"
-          onClick={onStartDrive}
-        >
-          <Compass size={15} />
-          <span>LAUNCH FREE-DRIVE MODE</span>
-        </button>
+        <div className="hero-utility-row">
+          <a
+            href={PROFILE.resume}
+            download="Vishal-R-R-Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hero-btn hero-btn-resume"
+          >
+            <Download size={15} />
+            <span>DOWNLOAD RESUME</span>
+          </a>
+
+          <button
+            type="button"
+            className="hero-drive-trigger"
+            onClick={onStartDrive}
+          >
+            <Compass size={15} />
+            <span>LAUNCH FREE-DRIVE MODE</span>
+          </button>
+        </div>
       </div>
 
       <div className="hero-bottom">
