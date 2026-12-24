@@ -568,20 +568,23 @@ export default function Car({
     steerInputSmoothRef.current = THREE.MathUtils.lerp(
       steerInputSmoothRef.current,
       rawSteer,
-      1 - Math.exp(-(rawSteer !== 0 ? 7.2 : 10.5) * dt)
+      1 - Math.exp(-(rawSteer !== 0 ? 10.5 : 13.5) * dt)
     );
 
-    const lowSpeedRamp = Math.min(1, Math.abs(forwardSpeed) / 3.8);
+    const lowSpeedRamp = Math.min(1, Math.abs(forwardSpeed) / 3.2);
     const isDrifting =
       (brake && Math.abs(forwardSpeed) > 7 && Math.abs(steerInputSmoothRef.current) > 0.25) ||
       Math.abs(lateralSpeed) > 4;
 
     const prevHeading = headingRef.current;
-    // Bicycle model: yaw = v·tan(steer)/wheelbase, capped by available tyre grip
-    const wheelAngle = steerInputSmoothRef.current * THREE.MathUtils.lerp(0.62, 0.3, speedRatio);
-    const gripLimit = (isDrifting ? 22 : onRoad ? 17 : 11) / Math.max(Math.abs(forwardSpeed), 1);
-    headingRef.current +=
-      THREE.MathUtils.clamp((forwardSpeed * Math.tan(wheelAngle)) / 2.75, -gripLimit, gripLimit) * dt;
+    // Calibrated bicycle model using ACTUAL speed (not maxSpd ratio!) so parking & hairpins keep full sharp lock!
+    const absSpd = Math.abs(forwardSpeed);
+    const highSpdT = Math.min(1, absSpd / 40);
+    const maxWheelAngle = THREE.MathUtils.lerp(0.78, 0.46, highSpdT);
+    const wheelAngle = steerInputSmoothRef.current * maxWheelAngle;
+    const gripLimit = (isDrifting ? 42 : onRoad ? 34 : 28) / Math.max(absSpd * 0.85, 1);
+    const yawRate = (forwardSpeed * Math.tan(wheelAngle)) / 2.15;
+    headingRef.current += THREE.MathUtils.clamp(yawRate, -gripLimit, gripLimit) * dt;
 
     const nfx = -Math.sin(headingRef.current);
     const nfz = -Math.cos(headingRef.current);
