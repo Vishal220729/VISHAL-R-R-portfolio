@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+.vite/
+
+# Environment & local files
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# Unused large 3D model backups (keep only Fortuner.glb in repo!)
+public/models/*.glb
+!public/models/Fortuner.glb
